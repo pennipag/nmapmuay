@@ -1,0 +1,21 @@
+header text :
+HTTP/1.1 200 OK
+Date: Fri, 27 Feb 2026 03:28:07 GMT
+Server: Heroku
+Access-Control-Allow-Origin: *
+Content-Length: 28
+Content-Type: text/plain; charset=utf-8
+Etag: W/"1c-8HgF6mNyhsSFK0pascC9uB0wjX0"
+Feature-Policy: payment 'self'
+Nel: {"report_to":"heroku-nel","response_headers":["Via"],"max_age":3600,"success_fraction":0.01,"failure_fraction":0.1}
+Report-To: {"group":"heroku-nel","endpoints":[{"url":"https://nel.heroku.com/reports?s=1ZiAdFrLe3rLpguN3Pq6%2B18iISF74vRukie%2B%2BF1fI3U%3D\u0026sid=812dcc77-0bd0-43b1-a5f1-b25750382959\u0026ts=1772162887"}],"max_age":3600}
+Reporting-Endpoints: heroku-nel="https://nel.heroku.com/reports?s=1ZiAdFrLe3rLpguN3Pq6%2B18iISF74vRukie%2B%2BF1fI3U%3D&sid=812dcc77-0bd0-43b1-a5f1-b25750382959&ts=1772162887"
+Vary: Accept-Encoding
+Via: 1.1 heroku-router
+X-Content-Type-Options: nosniff
+X-Frame-Options: SAMEORIGIN
+X-Recruiting: /#/jobs
+
+body text:
+User-agent: *
+Disallow: /ftp

@@ -1,0 +1,11 @@
+# Nmap 7.98 scan initiated Thu Feb 26 03:16:28 2026 as: /usr/lib/nmap/nmap -sV -T3 --max-retries 2 --host-timeout 60s -oN /home/kali3/nmap/test_nmap/test19/nmap_172.27.30.29_20260226_031628_02_service_enum.txt -- 172.27.30.29
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000042s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE       VERSION
+22/tcp   open  ssh           OpenSSH 10.2p1 Debian 3 (protocol 2.0)
+3389/tcp open  ms-wbt-server Microsoft Terminal Service
+Service Info: OSs: Linux, Windows; CPE: cpe:/o:linux:linux_kernel, cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Feb 26 03:16:46 2026 -- 1 IP address (1 host up) scanned in 17.67 seconds

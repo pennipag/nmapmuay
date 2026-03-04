@@ -1,0 +1,9 @@
+# Nmap 7.98 scan initiated Wed Feb 25 22:38:40 2026 as: /usr/lib/nmap/nmap --privileged -sS -T3 --max-retries 2 --host-timeout 60s -oN /home/kali3/nmap/test_nmap/test5/nmap_172.27.30.29_20260225_223840_02_port_scan.txt -- 172.27.30.29
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000062s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+
+# Nmap done at Wed Feb 25 22:38:47 2026 -- 1 IP address (1 host up) scanned in 6.42 seconds

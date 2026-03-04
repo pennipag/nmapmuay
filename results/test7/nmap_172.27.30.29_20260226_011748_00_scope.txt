@@ -1,0 +1,12 @@
+============================================================
+[2026-02-26T01:17:48-05:00] Step 00: Define Scope
+============================================================
+Date: 2026-02-26T01:17:48-05:00
+Target: 172.27.30.29
+Ports: (default)
+Fast: no
+UDP: no
+No-ping (-Pn): no
+Include broadcast: no
+Script timeout: 20s
+Mode: SAFE (non-intrusive)

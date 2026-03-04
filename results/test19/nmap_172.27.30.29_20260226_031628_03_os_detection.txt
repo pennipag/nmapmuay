@@ -1,0 +1,16 @@
+# Nmap 7.98 scan initiated Thu Feb 26 03:16:46 2026 as: /usr/lib/nmap/nmap -O -T3 --max-retries 2 --host-timeout 60s -oN /home/kali3/nmap/test_nmap/test19/nmap_172.27.30.29_20260226_031628_03_os_detection.txt -- 172.27.30.29
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000086s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Linux 2.6.X|5.X
+OS CPE: cpe:/o:linux:linux_kernel:2.6.32 cpe:/o:linux:linux_kernel:5 cpe:/o:linux:linux_kernel:6
+OS details: Linux 2.6.32, Linux 5.0 - 6.2
+Network Distance: 0 hops
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+# Nmap done at Thu Feb 26 03:16:54 2026 -- 1 IP address (1 host up) scanned in 7.91 seconds

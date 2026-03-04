@@ -1,0 +1,15 @@
+[Summary] Key results overview
+=== Hostnames (from Step 4) ===
+kali3.mshome.net (172.27.30.29)
+
+=== Top Ports (from Step 3) ===
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+
+=== Services (from Step 4) ===
+22/tcp   open  ssh           OpenSSH 10.2p1 Debian 3 (protocol 2.0)
+3389/tcp open  ms-wbt-server Microsoft Terminal Service
+
+=== OS Guess (from Step 5) ===
+Running: Linux 2.6.X|5.X
+OS details: Linux 2.6.32, Linux 5.0 - 6.2

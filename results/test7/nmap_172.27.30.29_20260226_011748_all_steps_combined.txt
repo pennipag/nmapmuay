@@ -1,0 +1,86 @@
+============================================================
+[2026-02-26T01:17:48-05:00] Step 00: Define Scope
+============================================================
+Date: 2026-02-26T01:17:48-05:00
+Target: 172.27.30.29
+Ports: (default)
+Fast: no
+UDP: no
+No-ping (-Pn): no
+Include broadcast: no
+Script timeout: 20s
+Mode: SAFE (non-intrusive)
+
+============================================================
+[2026-02-26T01:17:48-05:00] Step 01: Port Scan: nmap -sS 172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 01:17 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000046s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+
+Nmap done: 1 IP address (1 host up) scanned in 6.43 seconds
+
+============================================================
+[2026-02-26T01:17:55-05:00] Step 02: Service Enumeration: nmap -sV 172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 01:19 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000041s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE       VERSION
+22/tcp   open  ssh           OpenSSH 10.2p1 Debian 3 (protocol 2.0)
+3389/tcp open  ms-wbt-server Microsoft Terminal Service
+Service Info: OSs: Linux, Windows; CPE: cpe:/o:linux:linux_kernel, cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 15.27 seconds
+
+============================================================
+[2026-02-26T01:19:40-05:00] Step 03: OS Detection: nmap -O 172.27.30.29
+============================================================
+(!) Tip: Running with sudo improves -O accuracy.
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 01:19 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000075s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Linux 2.6.X|5.X
+OS CPE: cpe:/o:linux:linux_kernel:2.6.32 cpe:/o:linux:linux_kernel:5 cpe:/o:linux:linux_kernel:6
+OS details: Linux 2.6.32, Linux 5.0 - 6.2
+Network Distance: 0 hops
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 6.38 seconds
+
+============================================================
+[2026-02-26T01:19:47-05:00] Step 04: Safe Scripts: nmap --script safe and not broadcast and not external --script-timeout 20s 172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 01:19 -0500
+
+============================================================
+[2026-02-26T01:20:14-05:00] Summary Snapshot
+============================================================
+[Summary] Key results overview
+=== Hostnames (from Step 02) ===
+kali3.mshome.net (172.27.30.29)
+
+=== Top Ports (from Step 01) ===
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+
+=== Services (from Step 02) ===
+22/tcp   open  ssh           OpenSSH 10.2p1 Debian 3 (protocol 2.0)
+3389/tcp open  ms-wbt-server Microsoft Terminal Service
+
+=== OS Guess (from Step 03) ===
+Running: Linux 2.6.X|5.X
+OS details: Linux 2.6.32, Linux 5.0 - 6.2
+

@@ -1,0 +1,161 @@
+============================================================
+[2026-02-26T03:16:28-05:00] Step 00: Define Scope
+============================================================
+Date: 2026-02-26T03:16:28-05:00
+Target: 172.27.30.29
+Ports: (default)
+Fast: no
+UDP: no
+No-ping (-Pn): no
+Include broadcast: no
+Script timeout: 60s
+Deep-safe: no
+Mode: SAFE (non-intrusive)
+
+============================================================
+[2026-02-26T03:16:28-05:00] Step 01: Port Scan: nmap -sT 172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 03:16 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000049s latency).
+Not shown: 998 closed tcp ports (conn-refused)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+
+Nmap done: 1 IP address (1 host up) scanned in 0.04 seconds
+
+============================================================
+[2026-02-26T03:16:28-05:00] Step 02: Service Enumeration: nmap -sV 172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 03:16 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000042s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE       VERSION
+22/tcp   open  ssh           OpenSSH 10.2p1 Debian 3 (protocol 2.0)
+3389/tcp open  ms-wbt-server Microsoft Terminal Service
+Service Info: OSs: Linux, Windows; CPE: cpe:/o:linux:linux_kernel, cpe:/o:microsoft:windows
+
+Service detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 17.67 seconds
+
+============================================================
+[2026-02-26T03:16:46-05:00] Step 03: OS Detection: nmap -O 172.27.30.29
+============================================================
+(!) Tip: Running with sudo improves -O accuracy.
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 03:16 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000086s latency).
+Not shown: 998 filtered tcp ports (no-response)
+PORT     STATE SERVICE
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+Warning: OSScan results may be unreliable because we could not find at least 1 open and 1 closed port
+Device type: general purpose
+Running: Linux 2.6.X|5.X
+OS CPE: cpe:/o:linux:linux_kernel:2.6.32 cpe:/o:linux:linux_kernel:5 cpe:/o:linux:linux_kernel:6
+OS details: Linux 2.6.32, Linux 5.0 - 6.2
+Network Distance: 0 hops
+
+OS detection performed. Please report any incorrect results at https://nmap.org/submit/ .
+Nmap done: 1 IP address (1 host up) scanned in 7.91 seconds
+
+============================================================
+[2026-02-26T03:16:54-05:00] Step 04 (SSH-only): nmap -p 22 --script "ssh-hostkey,ssh2-enum-algos" --script-timeout 60s  172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 03:16 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000077s latency).
+
+PORT   STATE SERVICE
+22/tcp open  ssh
+| ssh2-enum-algos: 
+|   kex_algorithms: (10)
+|       mlkem768x25519-sha256
+|       sntrup761x25519-sha512
+|       sntrup761x25519-sha512@openssh.com
+|       curve25519-sha256
+|       curve25519-sha256@libssh.org
+|       ecdh-sha2-nistp256
+|       ecdh-sha2-nistp384
+|       ecdh-sha2-nistp521
+|       ext-info-s
+|       kex-strict-s-v00@openssh.com
+|   server_host_key_algorithms: (4)
+|       rsa-sha2-512
+|       rsa-sha2-256
+|       ecdsa-sha2-nistp256
+|       ssh-ed25519
+|   encryption_algorithms: (6)
+|       chacha20-poly1305@openssh.com
+|       aes128-gcm@openssh.com
+|       aes256-gcm@openssh.com
+|       aes128-ctr
+|       aes192-ctr
+|       aes256-ctr
+|   mac_algorithms: (10)
+|       umac-64-etm@openssh.com
+|       umac-128-etm@openssh.com
+|       hmac-sha2-256-etm@openssh.com
+|       hmac-sha2-512-etm@openssh.com
+|       hmac-sha1-etm@openssh.com
+|       umac-64@openssh.com
+|       umac-128@openssh.com
+|       hmac-sha2-256
+|       hmac-sha2-512
+|       hmac-sha1
+|   compression_algorithms: (2)
+|       none
+|_      zlib@openssh.com
+
+Nmap done: 1 IP address (1 host up) scanned in 0.22 seconds
+
+============================================================
+[2026-02-26T03:16:54-05:00] Step 04 (RDP-only): nmap -p 3389 --script "rdp-ntlm-info,rdp-enum-encryption" --script-timeout 60s  172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 03:16 -0500
+Nmap scan report for kali3.mshome.net (172.27.30.29)
+Host is up (0.000076s latency).
+
+PORT     STATE SERVICE
+3389/tcp open  ms-wbt-server
+| rdp-enum-encryption: 
+|   Security layer
+|     CredSSP (NLA): SUCCESS
+|     CredSSP with Early User Auth: SUCCESS
+|     Native RDP: SUCCESS
+|     RDSTLS: SUCCESS
+|     SSL: SUCCESS
+|   RDP Encryption level: High
+|     128-bit RC4: SUCCESS
+|_  RDP Protocol Version:  RDP 5.x, 6.x, 7.x, or 8.x server
+
+Nmap done: 1 IP address (1 host up) scanned in 2.16 seconds
+
+============================================================
+[2026-02-26T03:16:56-05:00] Step 04 (SAFE-all): nmap -p 22,3389 --script "safe and not broadcast and not external" --script-timeout 60s  172.27.30.29
+============================================================
+Starting Nmap 7.98 ( https://nmap.org ) at 2026-02-26 03:16 -0500
+[WARN] Step 04 (SAFE-all) failed (see logs above)
+
+============================================================
+[2026-02-26T03:17:27-05:00] Summary Snapshot
+============================================================
+[Summary] Key results overview
+=== Hostnames (from Step 02) ===
+kali3.mshome.net (172.27.30.29)
+
+=== Top/Open Ports (from Step 01) ===
+22/tcp   open  ssh
+3389/tcp open  ms-wbt-server
+
+=== Services (from Step 02) ===
+22/tcp   open  ssh           OpenSSH 10.2p1 Debian 3 (protocol 2.0)
+3389/tcp open  ms-wbt-server Microsoft Terminal Service
+
+=== OS Guess (from Step 03) ===
+Device type: general purpose
+Running: Linux 2.6.X|5.X
+OS details: Linux 2.6.32, Linux 5.0 - 6.2
+
